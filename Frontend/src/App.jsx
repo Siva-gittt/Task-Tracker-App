@@ -7,7 +7,7 @@ import Navbar from "./Components/Navbar";
 import TaskForm from "./Components/TaskForm";
 import TaskList from "./Components/TaskList";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://task-tracker-app-tau-nine.vercel.app/";
 
 function App() {
   const navigate = useNavigate();
