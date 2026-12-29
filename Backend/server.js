@@ -3,7 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 
-const connectdb = require("./config/db");
+const connectdb = require("./Config/db");
 
 const authRoutes = require("./Routes/authroutes");
 const taskRoutes = require("./Routes/taskroutes");
