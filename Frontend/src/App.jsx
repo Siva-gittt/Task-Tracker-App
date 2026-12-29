@@ -7,7 +7,7 @@ import Navbar from "./Components/Navbar";
 import TaskForm from "./Components/TaskForm";
 import TaskList from "./Components/TaskList";
 
-const API_URL = "https://task-tracker-app-tau-nine.vercel.app/";
+const API_URL = "https://task-tracker-app-tau-nine.vercel.app";
 
 function App() {
   const navigate = useNavigate();
@@ -39,7 +39,7 @@ function App() {
   const [message, setMessage] = useState("");
 
   const apiRequest = async (url, options = {}) => {
-    const response = await fetch(API_URL + url, {
+    const response = await fetch(`${API_URL.replace(/\/$/, "")}${url}`, {
       ...options,
       headers: {
         "Content-Type": "application/json",
@@ -50,18 +50,12 @@ function App() {
 
     const data = await response.json();
 
-    if (response.status === 401) {
-      handleLogout();
-      throw new Error("Session expired. Please login again");
-    }
-
     if (!response.ok) {
       throw new Error(data.message || "Something went wrong");
     }
 
     return data;
   };
-
   const handleRegister = async (formdata) => {
     try {
       setMessage("");
