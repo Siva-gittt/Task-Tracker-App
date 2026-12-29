@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const Task = require("../models/Task");
+const Task = require("../Models/Task");
 
 const addTask = async (req, res) => {
   try {

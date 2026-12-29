@@ -1,9 +1,7 @@
-
-const User = require("../models/User");
+const User = require("../Models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// REGISTER
 const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -80,7 +78,6 @@ const register = async (req, res) => {
   }
 };
 
-// LOGIN
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -108,10 +105,7 @@ const login = async (req, res) => {
       });
     }
 
-    const passwordmatch = await bcrypt.compare(
-      password,
-      user.password
-    );
+    const passwordmatch = await bcrypt.compare(password, user.password);
 
     if (!passwordmatch) {
       return res.status(401).json({
@@ -120,11 +114,9 @@ const login = async (req, res) => {
       });
     }
 
-    const token = jwt.sign(
-      { id: user._id },
-      process.env.JWT_SECRET,
-      { expiresIn: "1d" }
-    );
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "1d",
+    });
 
     res.status(200).json({
       success: true,
